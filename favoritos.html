@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Favoritos - Ousi Bloom</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <div class="barra-topo">✿ ROUPINHAS CHEIAS DE CARINHO PARA CADA FASE DA INFÂNCIA ✿</div>
+
+  <header>
+    <div class="topo-principal">
+      <a href="index.html" class="espaco-logo">
+        <img src="img/Logo principal.png" alt="Logo Ousi Bloom" onerror="this.outerHTML='<div style=\'border:2px dashed #9F0820; padding:8px 16px; border-radius:10px; color:#9F0820; font-weight:bold;\'>Coloque imagens/logo.png</div>'">
+        <span>MODA INFANTIL & BEBÊ</span>
+      </a>
+
+      <div class="botoes-topo">
+        <a href="conta.html" class="btn-topo" id="btn-conta-topo">👤 Entrar / Criar Conta</a>
+        <a href="favoritos.html" class="btn-topo" style="background: var(--rosa-claro); color: var(--bordo);">♡ Favoritos <span id="contador-favoritos" class="badge">0</span></a>
+        <a href="carrinho.html" class="btn-topo">🛒 Carrinho <span id="contador-carrinho" class="badge">0</span></a>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="bebes.html">Bebês</a>
+      <a href="meninas.html">Meninas</a>
+      <a href="meninos.html">Meninos</a>
+      <a href="sapatos.html">Sapatos</a>
+      <a href="acessorios.html">Acessórios</a>
+    </nav>
+  </header>
+
+  <div class="titulo-secao">
+    <small>SUAS PEÇAS SALVAS</small>
+    <h2>Meus Favoritos ♡</h2>
+  </div>
+
+  <section class="container">
+    <div id="lista-favoritos" class="grade-produtos"></div>
+  </section>
+
+  <footer>
+    <p class="copy">© 2026 Ousi Bloom · Projeto acadêmico SENAI.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function carregarFavoritos() {
+      let favoritos = JSON.parse(localStorage.getItem('favoritosOusi')) || [];
+      let div = document.getElementById('lista-favoritos');
+
+      if (favoritos.length === 0) {
+        div.style.display = 'block';
+        div.innerHTML = '<div class="caixa-branca" style="text-align:center;"><p>Você ainda não favoritou nenhuma roupinha.</p><br><a href="index.html" class="btn-bordo">Ver coleção</a></div>';
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < favoritos.length; i++) {
+        let item = favoritos[i];
+        html += `
+          <div class="card-produto">
+            <div>
+              <div class="espaco-foto-produto">
+                <img src="${item.imagem}" alt="${item.nome}" onerror="this.outerHTML='Espaço foto:<br>${item.imagem}'">
+              </div>
+              <h4>${item.nome}</h4>
+              <p class="preco">R$ ${item.preco.toFixed(2).replace('.', ',')}</p>
+            </div>
+            <div>
+              <button class="btn-bordo" style="width:100%; margin-top:10px;" onclick="adicionarCarrinho('${item.nome}', ${item.preco}, '${item.imagem}')">+ Mover para o carrinho</button>
+              <button class="btn-contorno" onclick="removerFavorito(${i})">Remover</button>
+            </div>
+          </div>
+        `;
+      }
+      div.innerHTML = html;
+    }
+
+    function removerFavorito(indice) {
+      let favoritos = JSON.parse(localStorage.getItem('favoritosOusi')) || [];
+      favoritos.splice(indice, 1);
+      localStorage.setItem('favoritosOusi', JSON.stringify(favoritos));
+      carregarFavoritos();
+      atualizarContadores();
+    }
+
+    carregarFavoritos();
+  </script>
+</body>
+</html>

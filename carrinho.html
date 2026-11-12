@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Carrinho - Ousi Bloom</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <div class="barra-topo">✿ FRETE GRÁTIS NAS COMPRAS ACIMA DE R$ 199,00 ✿</div>
+
+  <header>
+    <div class="topo-principal">
+      <a href="index.html" class="espaco-logo">
+        <img src="img/Logo principal.png" alt="Logo Ousi Bloom" onerror="this.outerHTML='<div style=\'border:2px dashed #9F0820; padding:8px 16px; border-radius:10px; color:#9F0820; font-weight:bold;\'>Coloque imagens/logo.png</div>'">
+        <span>MODA INFANTIL & BEBÊ</span>
+      </a>
+
+      <div class="botoes-topo">
+        <a href="conta.html" class="btn-topo" id="btn-conta-topo">👤 Entrar / Criar Conta</a>
+        <a href="favoritos.html" class="btn-topo">♡ Favoritos <span id="contador-favoritos" class="badge">0</span></a>
+        <a href="carrinho.html" class="btn-topo" style="background: var(--rosa-claro); color: var(--bordo);">🛒 Carrinho <span id="contador-carrinho" class="badge">0</span></a>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="bebes.html">Bebês</a>
+      <a href="meninas.html">Meninas</a>
+      <a href="meninos.html">Meninos</a>
+      <a href="sapatos.html">Sapatos</a>
+      <a href="acessorios.html">Acessórios</a>
+      
+    </nav>
+  </header>
+
+  <div class="titulo-secao">
+    <small>REVISE SUAS ESCOLHAS</small>
+    <h2>Meu Carrinho 🛒</h2>
+  </div>
+
+  <section class="container">
+    <div class="caixa-branca">
+      <div id="conteudo-carrinho"></div>
+    </div>
+
+    <div id="rodape-carrinho" class="caixa-branca" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+      <div>
+        <label><strong>Calcular Frete (CEP):</strong></label><br>
+        <input type="text" id="cep" placeholder="00000-000" style="padding: 8px; border-radius: 8px; border: 1px solid #ccc; margin-top: 5px;">
+        <button class="btn-bordo" onclick="calcularFrete()" style="padding: 8px 15px;">Calcular</button>
+        <p id="texto-frete" style="font-size: 13px; color: #555; margin-top: 5px;"></p>
+      </div>
+
+      <div style="text-align: right;">
+        <p>Subtotal: <strong id="valor-subtotal">R$ 0,00</strong></p>
+        <p>Frete: <strong id="valor-frete">R$ 15,00</strong></p>
+        <h3 style="color: #9F0820; margin: 10px 0;">Total: <span id="valor-total">R$ 0,00</span></h3>
+        <a href="index.html" class="btn-contorno" style="width: auto; margin-right: 10px;">Continuar comprando</a>
+        <!-- SÓ AQUI O CLIENTE VAI PARA O PAGAMENTO -->
+        <button class="btn-bordo" onclick="irParaPagamento()">Quero Pagar / Finalizar Compra →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="copy">© 2026 Ousi Bloom · Projeto acadêmico SENAI.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let freteAtual = 15.00;
+
+    function mostrarCarrinho() {
+      let carrinho = JSON.parse(localStorage.getItem('carrinhoOusi')) || [];
+      let div = document.getElementById('conteudo-carrinho');
+
+      if (carrinho.length === 0) {
+        div.innerHTML = '<p style="text-align:center; padding: 20px;">Seu carrinho está vazio! <a href="index.html">Voltar para a loja</a></p>';
+        document.getElementById('rodape-carrinho').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('rodape-carrinho').style.display = 'flex';
+      let html = '<table><tr><th>Produto</th><th>Tamanho</th><th>Preço</th><th>Qtd</th><th>Subtotal</th><th>Ação</th></tr>';
+      let subtotal = 0;
+
+      for (let i = 0; i < carrinho.length; i++) {
+        let item = carrinho[i];
+        let subItem = item.preco * item.qtd;
+        subtotal += subItem;
+
+        html += `
+          <tr>
+            <td><strong>${item.nome}</strong></td>
+            <td>${item.tamanho}</td>
+            <td>R$ ${item.preco.toFixed(2).replace('.', ',')}</td>
+            <td>
+              <button onclick="mudarQtd(${i}, -1)" style="padding: 2px 8px;">-</button>
+              <span style="margin: 0 8px;">${item.qtd}</span>
+              <button onclick="mudarQtd(${i}, 1)" style="padding: 2px 8px;">+</button>
+            </td>
+            <td>R$ ${subItem.toFixed(2).replace('.', ',')}</td>
+            <td><button onclick="removerItem(${i})" style="color: red; border: none; background: none; cursor: pointer;">Excluir</button></td>
+          </tr>
+        `;
+      }
+
+      html += '</table>';
+      div.innerHTML = html;
+
+      if (subtotal >= 199) {
+        freteAtual = 0;
+        document.getElementById('valor-frete').innerText = 'GRÁTIS';
+      } else {
+        document.getElementById('valor-frete').innerText = 'R$ ' + freteAtual.toFixed(2).replace('.', ',');
+      }
+
+      let total = subtotal + freteAtual;
+      document.getElementById('valor-subtotal').innerText = 'R$ ' + subtotal.toFixed(2).replace('.', ',');
+      document.getElementById('valor-total').innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
+
+      localStorage.setItem('totalPedidoOusi', total.toFixed(2));
+    }
+
+    function mudarQtd(indice, delta) {
+      let carrinho = JSON.parse(localStorage.getItem('carrinhoOusi')) || [];
+      carrinho[indice].qtd += delta;
+      if (carrinho[indice].qtd <= 0) carrinho.splice(indice, 1);
+      localStorage.setItem('carrinhoOusi', JSON.stringify(carrinho));
+      mostrarCarrinho();
+      atualizarContadores();
+    }
+
+    function removerItem(indice) {
+      let carrinho = JSON.parse(localStorage.getItem('carrinhoOusi')) || [];
+      carrinho.splice(indice, 1);
+      localStorage.setItem('carrinhoOusi', JSON.stringify(carrinho));
+      mostrarCarrinho();
+      atualizarContadores();
+    }
+
+    function calcularFrete() {
+      let cep = document.getElementById('cep').value;
+      if (cep.length < 8) {
+        alert('Digite um CEP válido!');
+        return;
+      }
+      document.getElementById('texto-frete').innerText = 'Entrega padrão em até 4 dias úteis.';
+      mostrarCarrinho();
+    }
+
+    function irParaPagamento() {
+      window.location.href = 'pagamento.html';
+    }
+
+    mostrarCarrinho();
+  </script>
+</body>
+</html>

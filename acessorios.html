@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acessórios - Ousi Bloom</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <div class="barra-topo">✿ ROUPINHAS CHEIAS DE CARINHO PARA CADA FASE DA INFÂNCIA ✿</div>
+
+  <header>
+    <div class="topo-principal">
+      <a href="index.html" class="espaco-logo">
+        <img src="img/Logo principal.png" alt="Logo Ousi Bloom" onerror="this.outerHTML='<div style=\'border:2px dashed #9F0820; padding:8px 16px; border-radius:10px; color:#9F0820; font-weight:bold;\'>Coloque imagens/logo.png</div>'">
+        <span>MODA INFANTIL & BEBÊ</span>
+      </a>
+
+      <div class="caixa-busca">
+        <input type="text" id="input-busca" onkeyup="buscarProdutos()" placeholder="🔍 Buscar laços, chapéus, meias...">
+      </div>
+
+      <div class="botoes-topo">
+        <a href="conta.html" class="btn-topo" id="btn-conta-topo">👤 Entrar / Criar Conta</a>
+        <a href="favoritos.html" class="btn-topo">♡ Favoritos <span id="contador-favoritos" class="badge">0</span></a>
+        <a href="carrinho.html" class="btn-topo">🛒 Carrinho <span id="contador-carrinho" class="badge">0</span></a>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="bebes.html">Bebês</a>
+      <a href="meninas.html">Meninas</a>
+      <a href="meninos.html">Meninos</a>
+      <a href="sapatos.html">Sapatos</a>
+      <a href="acessorios.html" class="ativo">Acessórios</a>
+    </nav>
+  </header>
+
+  <div class="titulo-secao">
+    <small>DETALHES QUE ENCANTAM</small>
+    <h2>Acessórios ✿</h2>
+  </div>
+
+  <section class="container">
+    <div class="grade-produtos">
+
+      <!-- ACESSÓRIO 1 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Kit 3 Faixas & Laços Florais', 34.90, 'imagens/acessorio1.jpg')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="imagens/acessorio1.jpg" alt="Acessório 1" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio1.jpg'">
+          </div>
+          <span class="etiqueta">Feito à mão</span>
+          <h4>Kit 3 Faixas & Laços Florais</h4>
+          <p class="preco">R$ 34,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-1" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 3 Faixas & Laços Florais', 34.90, 'imagens/acessorio1.jpg', 'acess-1')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 2 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Chapéu Bucket Listrado Rosa', 44.90, 'imagens/acessorio2.jpg')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="imagens/acessorio2.jpg" alt="Acessório 2" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio2.jpg'">
+          </div>
+          <span class="etiqueta">Proteção solar</span>
+          <h4>Chapéu Bucket Listrado Rosa</h4>
+          <p class="preco">R$ 44,90</p>
+          <p class="parcela">ou 2x de R$ 22,45 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-2" class="select-tamanho">
+            <option value="P (Bebê)">Tamanho: P (Bebê)</option>
+            <option value="M (Infantil)">Tamanho: M (Infantil)</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Chapéu Bucket Listrado Rosa', 44.90, 'imagens/acessorio2.jpg', 'acess-2')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 3 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Kit 3 Pares de Meias Ursinho', 29.90, 'imagens/acessorio3.jpg')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="imagens/acessorio3.jpg" alt="Acessório 3" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio3.jpg'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Algodão macio</span>
+          <h4>Kit 3 Pares de Meias Ursinho</h4>
+          <p class="preco">R$ 29,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-3" class="select-tamanho">
+            <option value="0 a 12 meses">Tamanho: 0 a 12 meses</option>
+            <option value="1 a 3 anos">Tamanho: 1 a 3 anos</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 3 Pares de Meias Ursinho', 29.90, 'imagens/acessorio3.jpg', 'acess-3')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 4 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Boné Infantil Azul Pastel', 39.90, 'imagens/acessorio4.jpg')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="imagens/acessorio4.jpg" alt="Acessório 4" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio4.jpg'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Passeio</span>
+          <h4>Boné Infantil Azul Pastel</h4>
+          <p class="preco">R$ 39,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-4" class="select-tamanho">
+            <option value="2 a 6 anos">Tamanho: 2 a 6 anos</option>
+            <option value="6 a 10 anos">Tamanho: 6 a 10 anos</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Boné Infantil Azul Pastel', 39.90, 'imagens/acessorio4.jpg', 'acess-4')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p class="copy">© 2026 Ousi Bloom · Projeto acadêmico SENAI.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

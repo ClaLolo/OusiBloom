@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bebês - Ousi Bloom</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <div class="barra-topo">✿ ROUPINHAS CHEIAS DE CARINHO PARA CADA FASE DA INFÂNCIA ✿</div>
+
+  <header>
+    <div class="topo-principal">
+      <a href="index.html" class="espaco-logo">
+        <img src="img/Logo principal.png" alt="Logo Ousi Bloom" onerror="this.outerHTML='<div style=\'border:2px dashed #9F0820; padding:8px 16px; border-radius:10px; color:#9F0820; font-weight:bold;\'>Coloque imagens/logo.png</div>'">
+        <span>MODA INFANTIL & BEBÊ</span>
+      </a>
+
+      <div class="caixa-busca">
+        <input type="text" id="input-busca" onkeyup="buscarProdutos()" placeholder="🔍 Buscar na linha Bebês...">
+      </div>
+
+      <div class="botoes-topo">
+        <a href="conta.html" class="btn-topo" id="btn-conta-topo">👤 Entrar / Criar Conta</a>
+        <a href="favoritos.html" class="btn-topo">♡ Favoritos <span id="contador-favoritos" class="badge">0</span></a>
+        <a href="carrinho.html" class="btn-topo">🛒 Carrinho <span id="contador-carrinho" class="badge">0</span></a>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="bebes.html" class="ativo">Bebês</a>
+      <a href="meninas.html">Meninas</a>
+      <a href="meninos.html">Meninos</a>
+      <a href="sapatos.html">Sapatos</a>
+      <a href="acessorios.html">Acessórios</a>
+      
+    </nav>
+  </header>
+
+  <div class="titulo-secao">
+    <small>0 A 24 MESES</small>
+    <h2>Coleção Bebês ✿</h2>
+  </div>
+
+  <section class="container">
+    <div class="grade-produtos">
+
+      <!-- ROUPA BEBÊ 1 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Conjunto Batinha & Bloomer Margaridas', 89.90, 'img/conjunto bebe 1.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 1.png" alt="Bebê 1" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 1.png'">
+          </div>
+          <span class="etiqueta">100% Algodão</span>
+          <h4>Conjunto Batinha & Bloomer Margaridas</h4>
+          <p class="preco">R$ 89,90</p>
+          <p class="parcela">ou 3x de R$ 29,97 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-1" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Conjunto Batinha & Bloomer Margaridas', 89.90, 'img/conjunto bebe 1.png', 'bb-1')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ROUPA BEBÊ 2 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Conjunto Batinha & Tapa-Fralda Xadrez Vichy', 89.90 , 'img/conjunto bebe 2.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 2.png" alt="Bebê 2" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 2.png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Mais Vendidos</span>
+          <h4>Conjunto Batinha & Tapa-Fralda Xadrez Vichy</h4>
+          <p class="preco">R$ 89,90</p>
+          <p class="parcela">ou 3x de R$ 29,97 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-2" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Conjunto Batinha & Tapa-Fralda Xadrez Vichy', 89.90, 'img/conjunto bebe 2.png', 'bb-2')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ROUPA BEBÊ 3 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Conjunto Xadrez Vichy Verde-Água', 94.90, 'img/conjunto bebe 3.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 3.png" alt="Bebê 3" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 3.png'">
+          </div>
+          <span class="etiqueta">Maternidade</span>
+          <h4>Conjunto Xadrez Vichy Verde-Água</h4>
+          <p class="preco">R$ 94,90</p>
+          <p class="parcela">ou 2x de R$ 31,63 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-3" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Conjunto Xadrez Vichy Verde-Água', 94.90 , 'img/conjunto bebe 3.png', 'bb-3')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ROUPA BEBÊ 4 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Conjunto Listrado Verde Sálvia', 109.90, 'img/conjunto bebe 4.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 4.png" alt="Bebê 4" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 4.png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Presente</span>
+          <h4>Conjunto Listrado Verde Sálvia</h4>
+          <p class="preco">R$ 109,90</p>
+          <p class="parcela">ou 3x de R$ 36,63 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-4" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Conjunto Listrado Verde Sálvia', 109.90, 'img/conjunto bebe 4.png', 'bb-4')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+
+      <!-- ROUPA BEBÊ 5 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Kit 3 Peças Beisebol Future All-Star', 129.90, 'img/conjunto bebe 5.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 5.png" alt="Bebê 5" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 5.png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Mais Vendidos</span>
+          <h4>Kit 3 Peças Beisebol "Future All-Star"</h4>
+          <p class="preco">R$ 129,90</p>
+          <p class="parcela">ou 3x de R$ 43,30 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-4" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 3 Peças Beisebol Future All-Star', 129.90, 'img/conjunto bebe 5.png', 'bb-5')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+
+      <!-- ROUPA BEBÊ 6 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Conjunto Body Polo Creme & Short Listrado', 104.90, 'img/conjunto bebe 6.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 6.png" alt="Bebê 6" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 6.png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Presente</span>
+          <h4>Conjunto Body Polo Creme & Short Listrado</h4>
+          <p class="preco">R$ 104,90</p>
+          <p class="parcela">ou 3x de R$ 34,97 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-4" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Conjunto Body Polo Creme & Short Listrado', 104.90, 'img/conjunto bebe 6.png', 'bb-6')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+
+      <!-- ROUPA BEBÊ 7 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Conjunto Camisa & Bermuda Listrado Bege', 114.90, 'img/conjunto bebe 7.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 7.png" alt="Bebê 7" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 7.png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Presente</span>
+          <h4>Conjunto Camisa & Bermuda Listrado Bege</h4>
+          <p class="preco">R$ 114,90</p>
+          <p class="parcela">ou 3x de R$ 38,30 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-4" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Conjunto Camisa & Bermuda Listrado Bege', 114.90, 'img/conjunto bebe 7.png', 'bb-7')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+
+      <!-- ROUPA BEBÊ 8 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Body Suedine Abelhinhas Feliz', 49.90 , 'img/conjunto bebe 8.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/conjunto bebe 8.png" alt="Bebê 8" onerror="this.outerHTML='Espaço foto:<br>img/conjunto bebe 8.png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Presente</span>
+          <h4>Body Suedine Abelhinhas Feliz</h4>
+          <p class="preco">R$ 49,90</p>
+          <p class="parcela">ou 2x de R$ 24,95 sem juros</p>
+        </div>
+        <div>
+          <select id="bb-4" class="select-tamanho">
+            <option value="RN">Tamanho: RN</option>
+            <option value="P">Tamanho: P</option>
+            <option value="M">Tamanho: M</option>
+            <option value="G">Tamanho: G</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Body Suedine Abelhinhas Feliz', 49.90, 'img/conjunto bebe 8.png', 'bb-8')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+
+
+
+
+    </div>
+  </section>
+
+  <footer>
+    <p class="copy">© 2026 Ousi Bloom · Projeto acadêmico SENAI.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
