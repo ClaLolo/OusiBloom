@@ -17,9 +17,15 @@
         <span>MODA INFANTIL & BEBÊ</span>
       </a>
 
-      <div class="caixa-busca">
-        <input type="text" id="input-busca" onkeyup="buscarProdutos()" placeholder="🔍 Buscar sapatinhos, tênis, sandálias...">
-      </div>
+     <div class="caixa-busca">
+  <input 
+    type="text" 
+    id="input-busca" 
+    oninput="buscarProdutos()" 
+    placeholder="🔍 Buscar roupinhas, kits, acessórios..."
+  >
+  <button type="button" onclick="limparBusca()" id="btn-limpar-busca" style="display:none; border:none; background:none; cursor:pointer; color:#9F0820; font-weight:bold;">✕</button>
+</div>
 
       <div class="botoes-topo">
         <a href="conta.html" class="btn-topo" id="btn-conta-topo">👤 Entrar / Criar Conta</a>

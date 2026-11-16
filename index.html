@@ -18,9 +18,15 @@
         <span>MODA INFANTIL & BEBÊ</span>
       </a>
 
-      <div class="caixa-busca">
-        <input type="text" id="input-busca" onkeyup="buscarProdutos()" placeholder="🔍 O que você procura para os pequenos?">
-      </div>
+     <div class="caixa-busca">
+  <input 
+    type="text" 
+    id="input-busca" 
+    oninput="buscarProdutos()" 
+    placeholder="🔍 Buscar roupinhas, kits, acessórios..."
+  >
+  <button type="button" onclick="limparBusca()" id="btn-limpar-busca" style="display:none; border:none; background:none; cursor:pointer; color:#9F0820; font-weight:bold;">✕</button>
+</div>
 
       <!-- BOTÕES LÁ EM CIMA: FAVORITOS E CARRINHO -->
       <div class="botoes-topo">
