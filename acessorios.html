@@ -18,7 +18,7 @@
       </a>
 
       <div class="caixa-busca">
-        <input type="text" id="input-busca" onkeyup="buscarProdutos()" placeholder="🔍 Buscar laços, chapéus, meias...">
+        <input type="text" id="input-busca" onkeyup="buscarProdutos()" placeholder="🔍 Buscar laços, chapéus, kits...">
       </div>
 
       <div class="botoes-topo">
@@ -35,6 +35,7 @@
       <a href="meninos.html">Meninos</a>
       <a href="sapatos.html">Sapatos</a>
       <a href="acessorios.html" class="ativo">Acessórios</a>
+      <a href="sobre.html">Sobre Nós</a>
     </nav>
   </header>
 
@@ -46,86 +47,246 @@
   <section class="container">
     <div class="grade-produtos">
 
-      <!-- ACESSÓRIO 1 -->
+     <!-- ACESSÓRIO 1 -->
       <div class="card-produto">
-        <button class="btn-fav" onclick="favoritarProduto('Kit 3 Faixas & Laços Florais', 34.90, 'imagens/acessorio1.jpg')">♡</button>
+        <button class="btn-fav" onclick="favoritarProduto('Kit 3 Babadores Bandana Algodão', 44.90, 'img/acessorio bebe  (1).png')">♡</button>
         <div>
           <div class="espaco-foto-produto">
-            <img src="imagens/acessorio1.jpg" alt="Acessório 1" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio1.jpg'">
+            <img src="img/acessorio bebe  (1).png" alt="Acessório 1" onerror="this.outerHTML='Espaço foto:<br>img/acessorio bebe  (1).png'">
           </div>
-          <span class="etiqueta">Feito à mão</span>
-          <h4>Kit 3 Faixas & Laços Florais</h4>
-          <p class="preco">R$ 34,90</p>
+          <span class="etiqueta">Kit prático</span>
+          <h4>Kit 3 Babadores Bandana Algodão</h4>
+          <p class="preco">R$ 44,90</p>
           <p class="parcela">à vista no Pix ou cartão</p>
         </div>
         <div>
           <select id="acess-1" class="select-tamanho">
-            <option value="Único">Tamanho: Único</option>
+            <option value="Único">Tamanho: Único (0 a 24 meses)</option>
           </select>
-          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 3 Faixas & Laços Florais', 34.90, 'imagens/acessorio1.jpg', 'acess-1')">+ Adicionar ao carrinho</button>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 3 Babadores Bandana Algodão', 44.90, 'img/acessorio bebe  (1).png', 'acess-1')">+ Adicionar ao carrinho</button>
         </div>
       </div>
 
       <!-- ACESSÓRIO 2 -->
       <div class="card-produto">
-        <button class="btn-fav" onclick="favoritarProduto('Chapéu Bucket Listrado Rosa', 44.90, 'imagens/acessorio2.jpg')">♡</button>
+        <button class="btn-fav" onclick="favoritarProduto('Naninha Ursinho Pelúcia Bege', 59.90, 'img/acessorio bebe  (2).png')">♡</button>
         <div>
           <div class="espaco-foto-produto">
-            <img src="imagens/acessorio2.jpg" alt="Acessório 2" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio2.jpg'">
+            <img src="img/acessorio bebe  (2).png" alt="Acessório 2" onerror="this.outerHTML='Espaço foto:<br>img/acessorio bebe  (2).png'">
           </div>
-          <span class="etiqueta">Proteção solar</span>
-          <h4>Chapéu Bucket Listrado Rosa</h4>
-          <p class="preco">R$ 44,90</p>
-          <p class="parcela">ou 2x de R$ 22,45 sem juros</p>
+          <span class="etiqueta">Ultra macio</span>
+          <h4>Naninha Ursinho Pelúcia Bege</h4>
+          <p class="preco">R$ 59,90</p>
+          <p class="parcela">ou 2x de R$ 29,95 sem juros</p>
         </div>
         <div>
           <select id="acess-2" class="select-tamanho">
-            <option value="P (Bebê)">Tamanho: P (Bebê)</option>
-            <option value="M (Infantil)">Tamanho: M (Infantil)</option>
+            <option value="Único">Tamanho: Único</option>
           </select>
-          <button class="btn-contorno" onclick="adicionarCarrinho('Chapéu Bucket Listrado Rosa', 44.90, 'imagens/acessorio2.jpg', 'acess-2')">+ Adicionar ao carrinho</button>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Naninha Ursinho Pelúcia Bege', 59.90, 'img/acessorio bebe  (2).png', 'acess-2')">+ Adicionar ao carrinho</button>
         </div>
       </div>
 
       <!-- ACESSÓRIO 3 -->
       <div class="card-produto">
-        <button class="btn-fav" onclick="favoritarProduto('Kit 3 Pares de Meias Ursinho', 29.90, 'imagens/acessorio3.jpg')">♡</button>
+        <button class="btn-fav" onclick="favoritarProduto('Kit 2 Faixas Malha Canelada Laço', 34.90, 'img/acessorio bebe  (3).png')">♡</button>
         <div>
           <div class="espaco-foto-produto">
-            <img src="imagens/acessorio3.jpg" alt="Acessório 3" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio3.jpg'">
+            <img src="img/acessorio bebe  (3).png" alt="Acessório 3" onerror="this.outerHTML='Espaço foto:<br>img/acessorio bebe  (3).png'">
           </div>
           <span class="etiqueta etiqueta-azul">Algodão macio</span>
-          <h4>Kit 3 Pares de Meias Ursinho</h4>
-          <p class="preco">R$ 29,90</p>
+          <h4>Kit 2 Faixas Malha Canelada Laço</h4>
+          <p class="preco">R$ 34,90</p>
           <p class="parcela">à vista no Pix ou cartão</p>
         </div>
         <div>
           <select id="acess-3" class="select-tamanho">
-            <option value="0 a 12 meses">Tamanho: 0 a 12 meses</option>
-            <option value="1 a 3 anos">Tamanho: 1 a 3 anos</option>
+            <option value="Único">Tamanho: Único (0 a 18 meses)</option>
           </select>
-          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 3 Pares de Meias Ursinho', 29.90, 'imagens/acessorio3.jpg', 'acess-3')">+ Adicionar ao carrinho</button>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 2 Faixas Malha Canelada Laço', 34.90, 'img/acessorio bebe  (3).png', 'acess-3')">+ Adicionar ao carrinho</button>
         </div>
       </div>
 
       <!-- ACESSÓRIO 4 -->
       <div class="card-produto">
-        <button class="btn-fav" onclick="favoritarProduto('Boné Infantil Azul Pastel', 39.90, 'imagens/acessorio4.jpg')">♡</button>
+        <button class="btn-fav" onclick="favoritarProduto('Prendedor de Chupeta Ursinho Teddy', 32.90, 'img/acessorio bebe (4).png')">♡</button>
         <div>
           <div class="espaco-foto-produto">
-            <img src="imagens/acessorio4.jpg" alt="Acessório 4" onerror="this.outerHTML='Espaço foto:<br>imagens/acessorio4.jpg'">
+            <img src="img/acessorio bebe (4).png" alt="Acessório 4" onerror="this.outerHTML='Espaço foto:<br>img/acessorio bebe (4).png'">
           </div>
-          <span class="etiqueta etiqueta-azul">Passeio</span>
-          <h4>Boné Infantil Azul Pastel</h4>
-          <p class="preco">R$ 39,90</p>
+          <span class="etiqueta etiqueta-azul">Dia a dia</span>
+          <h4>Prendedor de Chupeta Ursinho Teddy</h4>
+          <p class="preco">R$ 32,90</p>
           <p class="parcela">à vista no Pix ou cartão</p>
         </div>
         <div>
           <select id="acess-4" class="select-tamanho">
-            <option value="2 a 6 anos">Tamanho: 2 a 6 anos</option>
-            <option value="6 a 10 anos">Tamanho: 6 a 10 anos</option>
+            <option value="Único">Tamanho: Único</option>
           </select>
-          <button class="btn-contorno" onclick="adicionarCarrinho('Boné Infantil Azul Pastel', 39.90, 'imagens/acessorio4.jpg', 'acess-4')">+ Adicionar ao carrinho</button>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Prendedor de Chupeta Ursinho Teddy', 32.90, 'img/acessorio bebe (4).png', 'acess-4')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 5 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Boné Jeans Claro Lacinhos & Corações', 49.90, 'img/acessorio menina  (1).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menina  (1).png" alt="Acessório 5" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menina  (1).png'">
+          </div>
+          <span class="etiqueta">Delicado</span>
+          <h4>Boné Jeans Claro Lacinhos & Corações</h4>
+          <p class="preco">R$ 49,90</p>
+          <p class="parcela">ou 2x de R$ 24,95 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-5" class="select-tamanho">
+            <option value="2 a 6 anos">Tamanho: 2 a 6 anos</option>
+            <option value="6 a 12 anos">Tamanho: 6 a 12 anos</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Boné Jeans Claro Lacinhos & Corações', 49.90, 'img/acessorio menina  (1).png', 'acess-5')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 6 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Kit Elásticos & Presilhas Pastel Coração & Borboleta', 24.90, 'img/acessorio menina  (4).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menina (4).png" alt="Acessório 6" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menina  (4).png'">
+          </div>
+          <span class="etiqueta">Kit prático</span>
+          <h4>Kit Elásticos & Presilhas Pastel Coração & Borboleta</h4>
+          <p class="preco">R$ 24,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-6" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit Elásticos & Presilhas Pastel Coração & Borboleta', 24.90, 'img/acessorio menina  (4).png', 'acess-6')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 7 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Bolsa Tiracolo Matelassê Rosa Coração', 69.90, 'img/acessorio menina  (3).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menina  (3).png" alt="Acessório 7" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menina  (3).png'">
+          </div>
+          <span class="etiqueta">Mocinhas</span>
+          <h4>Bolsa Tiracolo Matelassê Rosa Coração</h4>
+          <p class="preco">R$ 69,90</p>
+          <p class="parcela">ou 2x de R$ 34,95 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-7" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Bolsa Tiracolo Matelassê Rosa Coração', 69.90, 'img/acessorio menina  (3).png', 'acess-7')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 8 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Kit 5 Pulseiras Pastel Coração & Borboleta', 39.90, 'img/acessorio menina (2).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menina  (2).png" alt="Acessório 8" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menina (2).png'">
+          </div>
+          <span class="etiqueta">Estilo</span>
+          <h4>Kit 5 Pulseiras Pastel Coração & Borboleta</h4>
+          <p class="preco">R$ 39,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-8" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit 5 Pulseiras Pastel Coração & Borboleta', 39.90, 'img/acessorio menina (2).png', 'acess-8')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 9 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Bolsa Shoulder Bag Preta Active', 69.90, 'img/acessorio menino (1).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menino (1).png" alt="Acessório 9" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menino (1).png'">
+          </div>
+          <span class="etiqueta">Novidade</span>
+          <h4>Bolsa Shoulder Bag Preta Active</h4>
+          <p class="preco">R$ 69,90</p>
+          <p class="parcela">ou 2x de R$ 34,95 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-9" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Bolsa Shoulder Bag Preta Active', 69.90, 'img/acessorio menino (1).png', 'acess-9')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 10 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Boné Infantil Azul-Marinho Super-Heróis', 49.90, 'img/acessorio menino (2).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menino (2).png" alt="Acessório 10" onerror="this.outerHTML='Espaço foto:<brimg/acessorio menino (2).png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Passeio</span>
+          <h4>Boné Infantil Azul-Marinho Super-Heróis</h4>
+          <p class="preco">R$ 49,90</p>
+          <p class="parcela">ou 2x de R$ 24,95 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-10" class="select-tamanho">
+             <option value="2 a 6 anos">Tamanho: 2 a 6 anos</option>
+            <option value="6 a 12 anos">Tamanho: 6 a 12 anos</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Boné Infantil Azul-Marinho Super-Heróis', 49.90, 'img/acessorio menino (2).png', 'acess-10')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 11 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Corrente Dupla Prateada para Calça', 34.90, 'img/acessorio menino (3).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menino (3).png" alt="Acessório 11" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menino (3).png'">
+          </div>
+          <span class="etiqueta">Estilo</span>
+          <h4>Corrente Dupla Prateada para Calça</h4>
+          <p class="preco">R$ 34,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-11" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Corrente Dupla Prateada para Calça', 34.90, 'img/acessorio menino (3).png', 'acess-11')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <!-- ACESSÓRIO 12 -->
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Boné Verde Oliva Jacaré Atoalhado', 49.90, 'img/acessorio menino (4).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menino (4).png" alt="Acessório 12" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menino (4).png'">
+          </div>
+          <span class="etiqueta etiqueta-azul">Festa</span>
+          <h4>Boné Verde Oliva Jacaré Atoalhado</h4>
+          <p class="preco">R$ 49,90</p>
+          <p class="parcela">ou 2x de R$ 24,95 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-12" class="select-tamanho">
+            <option value="2 a 6 anos">Tamanho: 2 a 6 anos</option>
+            <option value="6 a 12 anos">Tamanho: 6 a 12 anos</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Boné Verde Oliva Jacaré Atoalhado', 49.90, 'img/acessorio menino (4).png', 'acess-12')">+ Adicionar ao carrinho</button>
         </div>
       </div>
 

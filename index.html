@@ -38,6 +38,8 @@
       <a href="meninos.html">Meninos</a>
       <a href="sapatos.html">Sapatos</a>
       <a href="acessorios.html">Acessórios</a>
+      <a href="sobre.html">Sobre Nós</a>
+
 
     </nav>
   </header>
@@ -80,7 +82,7 @@
     <div class="selo">♡ Feito com carinho</div>
     <div class="selo" style="background: var(--rosa-claro);">✿ Conforto para brincar</div>
     <div class="selo" style="background: var(--azul-claro);">✿ Do bebê à infância</div>
-    <div class="selo">🎁 Peças para presentear</div>
+    <div class="selo">♡ Peças para presentear</div>
   </section>
 
   <div class="titulo-secao">
@@ -113,6 +115,23 @@
         <small>2 A 12 ANOS</small>
         <h3>Meninos</h3>
         <a href="meninos.html" class="btn-bordo">Explorar coleção →</a>
+      </div>
+    </div>
+  </section>
+
+<!-- BANNER SOBRE NÓS -->
+  <section class="secao-banner-sobre">
+    <div class="banner-sobre">
+      <img src="img/banner sobre.png" alt="Sobre a Ousi Bloom" class="banner-sobre-img">
+      <div class="banner-sobre-sombra"></div>
+
+      <div class="banner-sobre-conteudo">
+        <small>NOSSA HISTÓRIA ✿</small>
+        <h2>Pequenos momentos, grandes descobertas.</h2>
+        <p>
+          A <strong>Ousi Bloom</strong> nasceu para acompanhar cada fase da infância com roupinhas que unem conforto, delicadeza e qualidade, celebrando o florescer de cada criança.
+        </p>
+        <a href="sobre.html" class="btn-bordo">Conheça nossa história →</a>
       </div>
     </div>
   </section>
@@ -218,6 +237,91 @@
         </div>
       </div>
 
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Sapatilha Boneca Trama Creme', 84.90, 'img/sapato menina 1.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/sapato menina 1.png" alt="Sapato 5" onerror="this.outerHTML='Espaço foto:<br>img/sapato menina 1.png'">
+          </div>
+          <span class="etiqueta">Delicado</span>
+          <h4>Sapatilha Boneca Trama Creme</h4>
+          <p class="preco">R$ 84,90</p>
+          <p class="parcela">ou 2x de R$ 28,30 sem juros</p>
+        </div>
+        <div>
+          <select id="sap-1" class="select-tamanho">
+            <option value="24">Tamanho: 24</option>
+            <option value="26">Tamanho: 26</option>
+            <option value="28">Tamanho: 28</option>
+            <option value="30">Tamanho: 30</option>
+            <option value="32">Tamanho: 32</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Sapatilha Boneca Trama Creme', 84.90, 'img/sapato menina 1.png', 'sap-5')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+
+       <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Kit Elásticos & Presilhas Pastel Coração & Borboleta', 24.90, 'img/acessorio menina  (4).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio menina (4).png" alt="Acessório 6" onerror="this.outerHTML='Espaço foto:<br>img/acessorio menina  (4).png'">
+          </div>
+          <span class="etiqueta">Kit prático</span>
+          <h4>Kit Elásticos & Presilhas Pastel Coração & Borboleta</h4>
+          <p class="preco">R$ 24,90</p>
+          <p class="parcela">à vista no Pix ou cartão</p>
+        </div>
+        <div>
+          <select id="acess-6" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Kit Elásticos & Presilhas Pastel Coração & Borboleta', 24.90, 'img/acessorio menina  (4).png', 'acess-6')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Bota Coturno Aventura Mostarda', 119.90, 'img/sapato menino 4.png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/sapato menino 4.png" alt="Sapato 12" onerror="this.outerHTML='Espaço foto:<br>img/sapato menino 4.png'">
+          </div>
+          <span class="etiqueta">Estilo</span>
+          <h4>Bota Coturno Aventura Mostarda</h4>
+          <p class="preco">R$ 119,90</p>
+          <p class="parcela">ou 2x de R$ 39,97 sem juros</p>
+        </div>
+        <div>
+          <select id="sap-4" class="select-tamanho">
+            <option value="24">Tamanho: 24</option>
+            <option value="26">Tamanho: 26</option>
+            <option value="28">Tamanho: 28</option>
+            <option value="30">Tamanho: 30</option>
+            <option value="32">Tamanho: 32</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Bota Coturno Aventura Mostarda', 119.90, 'img/sapato menino 4.png', 'sap-12')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
+      <div class="card-produto">
+        <button class="btn-fav" onclick="favoritarProduto('Naninha Ursinho Pelúcia Bege', 59.90, 'img/acessorio bebe  (2).png')">♡</button>
+        <div>
+          <div class="espaco-foto-produto">
+            <img src="img/acessorio bebe  (2).png" alt="Acessório 2" onerror="this.outerHTML='Espaço foto:<br>img/acessorio bebe  (2).png'">
+          </div>
+          <span class="etiqueta">Ultra macio</span>
+          <h4>Naninha Ursinho Pelúcia Bege</h4>
+          <p class="preco">R$ 59,90</p>
+          <p class="parcela">ou 2x de R$ 29,95 sem juros</p>
+        </div>
+        <div>
+          <select id="acess-2" class="select-tamanho">
+            <option value="Único">Tamanho: Único</option>
+          </select>
+          <button class="btn-contorno" onclick="adicionarCarrinho('Naninha Ursinho Pelúcia Bege', 59.90, 'img/acessorio bebe  (2).png', 'acess-2')">+ Adicionar ao carrinho</button>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -256,6 +360,9 @@
         <a href="bebes.html">Bebês</a>
         <a href="meninas.html">Meninas</a>
         <a href="meninos.html">Meninos</a>
+        <a href="sapatos.html">Sapatos</a>
+      <a href="acessorios.html">Acessórios</a>
+      <a href="sobre.html">Sobre Nós</a>
       </div>
       <div>
         <h4>Projeto Escolar SENAI</h4>
