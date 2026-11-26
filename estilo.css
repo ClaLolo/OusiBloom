@@ -20,6 +20,9 @@
 body {
   background-color: var(--creme-fundo);
   color: #2b1d1d;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Barra superior */
@@ -501,7 +504,7 @@ footer {
   background-color: var(--bordo);
   color: white;
   padding: 40px 8% 20px;
-  margin-top: 50px;
+  margin-top: auto;
 }
 
 .rodape-conteudo {
