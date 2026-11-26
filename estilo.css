@@ -547,6 +547,7 @@ footer {
 
 /* ===== BANNER SOBRE NÓS (INDEX) ===== */
 .secao-banner-sobre {
+  width: 100%;
   max-width: 1140px;
   margin: 55px auto;
   padding: 0 20px;
@@ -583,9 +584,9 @@ footer {
   height: 100%;
   background: linear-gradient(
     90deg,
-    rgba(245, 240, 234, 0.96) 0%,
-    rgba(245, 240, 234, 0.85) 45%,
-    rgba(245, 240, 234, 0.15) 75%,
+    rgba(245, 240, 234, 0.98) 0%,
+    rgba(245, 240, 234, 0.94) 48%,
+    rgba(245, 240, 234, 0.35) 75%,
     rgba(0, 0, 0, 0) 100%
   );
   z-index: 2;
@@ -594,32 +595,8 @@ footer {
 .banner-sobre-conteudo {
   position: relative;
   z-index: 3;
-  max-width: 520px;
+  max-width: 490px;
   padding: 45px 50px;
-}
-
-.banner-sobre-conteudo small {
-  color: #9F0829;
-  font-weight: bold;
-  letter-spacing: 1px;
-  display: block;
-  margin-bottom: 6px;
-}
-
-.banner-sobre-conteudo h2 {
-  font-size: 32px;
-  line-height: 1.2;
-  color: #720808;
-  margin: 0 0 14px;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
-}
-
-.banner-sobre-conteudo p {
-  color: #3d2b2b;
-  font-size: 15px;
-  line-height: 1.6;
-  margin-bottom: 22px;
-  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
 }
 
 /* Ajuste para celular */

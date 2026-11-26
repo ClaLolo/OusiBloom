@@ -68,7 +68,21 @@
         </div>
 
         <div class="caixa-branca">
-          <h3 style="color: #9F0820; margin-bottom: 15px;">2. Forma de Pagamento</h3>
+          <h3 style="color: #9F0820; margin-bottom: 15px;">2. Embalagem & Pagamento</h3>
+
+          <!-- OPÇÃO SACOLA PARA PRESENTE (+ R$ 6,00) -->
+          <div style="background: var(--rosa-claro); border: 1.5px dashed #9F0820; padding: 14px; border-radius: 12px; margin-bottom: 18px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; color: #720808;">
+              <input type="checkbox" id="check-presente" onchange="atualizarTotalPagamento()" style="width: 18px; height: 18px; accent-color: #9F0820;">
+               Adicionar Sacola para Presente (+ R$ 6,00)
+            </label>
+            <p style="font-size: 12px; color: #5a3e3e; margin-top: 4px; margin-left: 28px;">
+              Sacola personalizada Ousi Bloom com papel de seda e laço de cetim.
+            </p>
+            <div id="box-mensagem-presente" style="display: none; margin-top: 10px; margin-left: 28px;">
+              <input type="text" id="msg-presente" placeholder="Escreva um recadinho curto para o cartão (opcional)..." style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #d5c7c7; font-size: 13px;">
+            </div>
+          </div>
 
           <div class="campo-form">
             <label>Escolha como deseja pagar:</label>
@@ -112,6 +126,10 @@
 
           <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
 
+          <p id="linha-presente" style="display: none; font-size: 14px; color: #555; margin-bottom: 6px;">
+            Sacola para presente: <strong>R$ 6,00</strong>
+          </p>
+
           <p style="font-size: 18px; margin-bottom: 15px;">
             Total a pagar: <strong style="color: #9F0820;" id="resumo-total">R$ 0,00</strong>
           </p>
@@ -133,8 +151,26 @@
       window.location.href = 'carrinho.html';
     }
 
-    let totalSalvo = localStorage.getItem('totalPedidoOusi') || '0.00';
-    document.getElementById('resumo-total').innerText = 'R$ ' + totalSalvo.replace('.', ',');
+    let valorBasePedido = parseFloat(localStorage.getItem('totalPedidoOusi')) || 0;
+
+    function atualizarTotalPagamento() {
+      let querPresente = document.getElementById('check-presente').checked;
+      let boxMensagem = document.getElementById('box-mensagem-presente');
+      let linhaPresente = document.getElementById('linha-presente');
+
+      let totalFinal = valorBasePedido;
+
+      if (querPresente) {
+        totalFinal += 6.00;
+        boxMensagem.style.display = 'block';
+        linhaPresente.style.display = 'block';
+      } else {
+        boxMensagem.style.display = 'none';
+        linhaPresente.style.display = 'none';
+      }
+
+      document.getElementById('resumo-total').innerText = 'R$ ' + totalFinal.toFixed(2).replace('.', ',');
+    }
 
     function trocarPagamento() {
       let tipo = document.getElementById('forma-pagamento').value;
@@ -146,12 +182,16 @@
     function finalizarCompra(event) {
       event.preventDefault();
       let nome = document.getElementById('nome-cliente').value;
-      alert('Parabéns, ' + nome + '! Seu pedido na Ousi Bloom foi confirmado! ✿');
+      let querPresente = document.getElementById('check-presente').checked;
+      let textoExtra = querPresente ? '\n🎁 Seu pedido irá embalado na sacola para presente Ousi Bloom!' : '';
+
+      alert('Parabéns, ' + nome + '! Seu pedido na Ousi Bloom foi confirmado! ✿' + textoExtra);
 
       localStorage.removeItem('carrinhoOusi');
       localStorage.removeItem('totalPedidoOusi');
       window.location.href = 'index.html';
     }
+
+    // Inicia o valor total ao carregar a página
+    atualizarTotalPagamento();
   </script>
-</body>
-</html>

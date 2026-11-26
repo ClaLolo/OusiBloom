@@ -273,3 +273,53 @@ function limparBusca() {
 window.onload = function() {
   atualizarContadores();
 };
+
+// =======================================================
+// 6. AVALIAÇÕES / DEPOIMENTOS DOS CLIENTES (INDEX)
+// =======================================================
+function carregarDepoimentos() {
+  let lista = document.getElementById('lista-depoimentos');
+  if (!lista) return;
+
+  let salvos = JSON.parse(localStorage.getItem('depoimentosOusi')) || [];
+
+  // Remove apenas os cards criados dinamicamente antes de redesenhar
+  let antigos = lista.querySelectorAll('.card-depoimento-extra');
+  antigos.forEach(el => el.remove());
+
+  salvos.forEach((dep) => {
+    let card = document.createElement('div');
+    card.className = 'card-depoimento card-depoimento-extra';
+    card.innerHTML = `
+      <p style="color: #e5a93c;">${dep.estrelas}</p>
+      <p>"${dep.texto}"</p>
+      <br><strong>${dep.nome}</strong>
+    `;
+    lista.appendChild(card);
+  });
+}
+
+function adicionarDepoimento(event) {
+  event.preventDefault();
+
+  let inputNome = document.getElementById('dep-nome');
+  let inputEstrelas = document.getElementById('dep-estrelas');
+  let inputTexto = document.getElementById('dep-texto');
+
+  if (!inputNome || !inputTexto) return;
+
+  let nome = inputNome.value.trim();
+  let estrelas = inputEstrelas ? inputEstrelas.value : '★★★★★';
+  let texto = inputTexto.value.trim();
+
+  if (!nome || !texto) return;
+
+  let salvos = JSON.parse(localStorage.getItem('depoimentosOusi')) || [];
+  salvos.push({ nome: nome, estrelas: estrelas, texto: texto });
+  localStorage.setItem('depoimentosOusi', JSON.stringify(salvos));
+
+  inputNome.value = '';
+  inputTexto.value = '';
+
+  carregarDepoimentos();
+}

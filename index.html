@@ -336,7 +336,37 @@
       <small>QUEM AMA, VOLTA</small>
       <h2>Famílias que florescem com a gente</h2>
     </div>
-    <div class="grade-depoimentos">
+
+    <!-- FORMULÁRIO EM CIMA -->
+    <div class="caixa-branca" style="max-width: 720px; margin: 0 auto 35px; text-align: left;">
+      <h3 style="color: #9F0820; margin-bottom: 15px; text-align: center;">Deixe sua avaliação ✿</h3>
+      <form onsubmit="adicionarDepoimento(event)">
+        <div class="grid-2">
+          <div class="campo-form">
+            <label>Seu Nome</label>
+            <input type="text" id="dep-nome" placeholder="Ex: Mariana S." required>
+          </div>
+          <div class="campo-form">
+            <label>Nota</label>
+            <select id="dep-estrelas">
+              <option value="★★★★★">★★★★★ (5 estrelas)</option>
+              <option value="★★★★☆">★★★★☆ (4 estrelas)</option>
+              <option value="★★★☆☆">★★★☆☆ (3 estrelas)</option>
+              <option value="★★☆☆☆">★★☆☆☆ (2 estrelas)</option>
+              <option value="★☆☆☆☆">★☆☆☆☆ (1 estrela)</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo-form">
+          <label>Seu Comentário</label>
+          <input type="text" id="dep-texto" placeholder="Conte o que achou das roupinhas da Ousi Bloom..." required>
+        </div>
+        <button type="submit" class="btn-bordo" style="width: 100%;">Publicar Avaliação ✔</button>
+      </form>
+    </div>
+
+    <!-- CARDS DE DEPOIMENTOS EMBAIXO (TODOS NO MESMO FORMATO) -->
+    <div class="grade-depoimentos" id="lista-depoimentos">
       <div class="card-depoimento">
         <p style="color: #e5a93c;">★★★★★</p>
         <p>"O vestido chegou lindo e o tecido é muito macio. Minha filha não quis tirar!"</p>
@@ -353,6 +383,11 @@
         <br><strong>Juliana S.</strong>
       </div>
     </div>
+
+
+
+
+    
   </section>
 
   <footer>
