@@ -104,7 +104,7 @@
 
   <script src="script.js"></script>
   <script>
-    function verificarLogin() {
+   function verificarLogin() {
       let usuario = JSON.parse(localStorage.getItem('usuarioOusi'));
       if (usuario) {
         document.getElementById('painel-logado').style.display = 'block';
@@ -122,6 +122,11 @@
       let email = document.getElementById('cad-email').value;
       let senha = document.getElementById('cad-senha').value;
 
+      // Zera o carrinho e os favoritos da conta anterior
+      localStorage.removeItem('carrinhoOusi');
+      localStorage.removeItem('favoritosOusi');
+      localStorage.removeItem('totalPedidoOusi');
+
       let usuario = { nome: nome, email: email, senha: senha };
       localStorage.setItem('usuarioOusi', JSON.stringify(usuario));
 
@@ -138,7 +143,11 @@
         alert('Bem-vindo(a) de volta, ' + usuarioSalvo.nome + '!');
         window.location.href = 'index.html';
       } else {
-        // Login simples para demonstração escolar mesmo sem cadastro prévio
+        // Se entrou com outro e-mail diferente, zera carrinho e favoritos anteriores
+        localStorage.removeItem('carrinhoOusi');
+        localStorage.removeItem('favoritosOusi');
+        localStorage.removeItem('totalPedidoOusi');
+
         let nomeSimples = email.split('@')[0];
         localStorage.setItem('usuarioOusi', JSON.stringify({ nome: nomeSimples, email: email }));
         alert('Login realizado com sucesso! Bem-vindo(a), ' + nomeSimples + '!');
@@ -148,6 +157,10 @@
 
     function sairConta() {
       localStorage.removeItem('usuarioOusi');
+      localStorage.removeItem('carrinhoOusi');
+      localStorage.removeItem('favoritosOusi');
+      localStorage.removeItem('totalPedidoOusi');
+
       verificarLogin();
       atualizarContadores();
     }
