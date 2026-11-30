@@ -83,11 +83,30 @@ function atualizarContadores() {
 // =======================================================
 // 3. ADICIONA AO CARRINHO
 // =======================================================
+// =======================================================
+// 3. ADICIONA AO CARRINHO (PEGA O TAMANHO DIRETO DO CARD)
+// =======================================================
 function adicionarCarrinho(nome, preco, imagem, idSelectTamanho) {
   let tamanho = 'Único';
+
+  // 1º: Tenta achar o select pelo ID passado no botão
   if (idSelectTamanho) {
     let select = document.getElementById(idSelectTamanho);
-    if (select) tamanho = select.value;
+    if (select) {
+      tamanho = select.value;
+    }
+  }
+
+  // 2º (Plano B automático): Se o ID no HTML estiver diferente ou faltando,
+  // ele procura o <select> que está dentro do mesmo card do botão clicado!
+  if (tamanho === 'Único' && typeof event !== 'undefined' && event && event.target) {
+    let card = event.target.closest('.card-produto');
+    if (card) {
+      let selectDoCard = card.querySelector('select');
+      if (selectDoCard) {
+        tamanho = selectDoCard.value;
+      }
+    }
   }
 
   let carrinho = JSON.parse(localStorage.getItem('carrinhoOusi')) || [];
@@ -277,36 +296,15 @@ window.onload = function() {
 // =======================================================
 // 6. AVALIAÇÕES / DEPOIMENTOS DOS CLIENTES (INDEX)
 // =======================================================
-function carregarDepoimentos() {
-  let lista = document.getElementById('lista-depoimentos');
-  if (!lista) return;
-
-  let salvos = JSON.parse(localStorage.getItem('depoimentosOusi')) || [];
-
-  // Remove apenas os cards criados dinamicamente antes de redesenhar
-  let antigos = lista.querySelectorAll('.card-depoimento-extra');
-  antigos.forEach(el => el.remove());
-
-  salvos.forEach((dep) => {
-    let card = document.createElement('div');
-    card.className = 'card-depoimento card-depoimento-extra';
-    card.innerHTML = `
-      <p style="color: #e5a93c;">${dep.estrelas}</p>
-      <p>"${dep.texto}"</p>
-      <br><strong>${dep.nome}</strong>
-    `;
-    lista.appendChild(card);
-  });
-}
-
 function adicionarDepoimento(event) {
   event.preventDefault();
 
+  let lista = document.getElementById('lista-depoimentos');
   let inputNome = document.getElementById('dep-nome');
   let inputEstrelas = document.getElementById('dep-estrelas');
   let inputTexto = document.getElementById('dep-texto');
 
-  if (!inputNome || !inputTexto) return;
+  if (!lista || !inputNome || !inputTexto) return;
 
   let nome = inputNome.value.trim();
   let estrelas = inputEstrelas ? inputEstrelas.value : '★★★★★';
@@ -314,12 +312,18 @@ function adicionarDepoimento(event) {
 
   if (!nome || !texto) return;
 
-  let salvos = JSON.parse(localStorage.getItem('depoimentosOusi')) || [];
-  salvos.push({ nome: nome, estrelas: estrelas, texto: texto });
-  localStorage.setItem('depoimentosOusi', JSON.stringify(salvos));
+  // Cria o novo card direto na tela (sem salvar no localStorage)
+  let card = document.createElement('div');
+  card.className = 'card-depoimento';
+  card.innerHTML = `
+    <p style="color: #e5a93c;">${estrelas}</p>
+    <p>"${texto}"</p>
+    <br><strong>${nome}</strong>
+  `;
 
+  lista.appendChild(card);
+
+  // Limpa os campos do formulário
   inputNome.value = '';
   inputTexto.value = '';
-
-  carregarDepoimentos();
 }
